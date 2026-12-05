@@ -1,0 +1,143 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site-neon",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "run.ps1"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "api",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "teacher_authoring_app",
+        "run",
+        "validator"
+      ],
+      "port": 8000
+    },
+    {
+      "name": "bench-service",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "teacher_authoring_app",
+        "run",
+        "bench-service"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "bench-service-neon",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "foreach ($l in Get-Content .env.local) { if ($l -match '^\\s*(?:export\\s+)?([A-Za-z_][A-Za-z0-9_]*)\\s*=\\s*(.*?)\\s*$') { [Environment]::SetEnvironmentVariable($Matches[1], ($Matches[2] -replace '^\"(.*)\"$','$1' -replace \"^'(.*)'$\",'$1'), 'Process') } }; npm.cmd --prefix teacher_authoring_app run bench-service"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "bench-controls",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "teacher_authoring_app",
+        "run",
+        "bench-service",
+        "--",
+        "--controls",
+        "auto"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "bench-service-vision",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "teacher_authoring_app",
+        "run",
+        "bench-service",
+        "--",
+        "--vision-image",
+        "../real_img/pecas2.jpeg"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "teacher_authoring_app",
+        "run",
+        "dev"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "teacher-app",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "teacher_mobile_app",
+        "run",
+        "web",
+        "--",
+        "--port",
+        "8081"
+      ],
+      "port": 8081
+    },
+    {
+      "name": "bench-vision-test",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "teacher_authoring_app",
+        "run",
+        "bench-service",
+        "--",
+        "--port",
+        "8766",
+        "--db",
+        "../bench/service/bench-vision-test.sqlite3",
+        "--vision-image",
+        "../real_img/pecas2.jpeg"
+      ],
+      "port": 8766
+    },
+    {
+      "name": "prod-local",
+      "runtimeExecutable": "graph_validator/.venv/Scripts/uvicorn.exe",
+      "runtimeArgs": [
+        "--app-dir",
+        "graph_validator/src",
+        "graph_validator.service.web:app",
+        "--port",
+        "8090"
+      ],
+      "port": 8090
+    },
+    {
+      "name": "teacher-app-fast",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "teacher_mobile_app/scripts/serve-web.mjs",
+        "8082"
+      ],
+      "port": 8082
+    }
+  ]
+}

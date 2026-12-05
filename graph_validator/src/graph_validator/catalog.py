@@ -66,9 +66,10 @@ MAX_CAPSULES = 3
 ORDERED = DIRECTED | CAPSULES | {"potenciometro"}
 
 # Smart-capsule slots on the connection board (PCB v0.4): P1/P2/P3 sit on columns 1-3, 5-7 and 9-11
-# of the first row of bank A (row 0) and the last row of bank B (row 11). Numbered 1..6 like the PCB.
+# of the first row of bank A (row 0) and the first row of bank B (row 6), as in the teacher app
+# (teacher_authoring_app/src/engine/nodes.ts). Numbered 1..6 like the PCB.
 SLOT_COLS = (1, 5, 9)
-SLOT_ROWS = (0, ROWS - 1)
+SLOT_ROWS = (0, BANK_ROWS)
 
 # The pulse is a lesson's power source: a board never has both it and the battery.
 PULSE_BATTERY = "the pulse capsule is the power source and cannot share a board with the battery"

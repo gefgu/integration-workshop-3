@@ -238,16 +238,16 @@ def test_capsule_board_problems():
     pulse = _cap("pu", "capsula_pulso", 1, 0, hz=50)
     assert any("hz must" in m for m in board_problems([pulse]))
     four = [_cap("c1", "capsula_voltimetro", 1, 0), _cap("c2", "capsula_voltimetro", 5, 0),
-            _cap("c3", "capsula_voltimetro", 9, 0), _cap("c4", "capsula_voltimetro", 1, 11)]
+            _cap("c3", "capsula_voltimetro", 9, 0), _cap("c4", "capsula_voltimetro", 1, 6)]
     assert any("at most 3" in m for m in board_problems(four))
 
 
 def test_capsules_only_fit_the_six_fixed_slots():
     from graph_validator.models import board_problems
 
-    for a, row in [(1, 0), (5, 0), (9, 0), (1, 11), (5, 11), (9, 11)]:
+    for a, row in [(1, 0), (5, 0), (9, 0), (1, 6), (5, 6), (9, 6)]:
         assert board_problems([_cap("c", "capsula_voltimetro", a, row)]) == [], (a, row)
-    for a, row in [(2, 0), (4, 0), (5, 1), (5, 5), (5, 6)]:
+    for a, row in [(2, 0), (4, 0), (5, 1), (5, 5), (5, 7), (5, 11)]:
         assert any("capsule slot" in m for m in board_problems([_cap("c", "capsula_voltimetro", a, row)])), (a, row)
 
 

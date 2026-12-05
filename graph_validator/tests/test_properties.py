@@ -75,7 +75,7 @@ def _max_kit_board(seed):
             pieces.append(Piece(id=f"p{n}", type=t, a=a, b=a + d.length, row=n % ROWS))
             n += 1
     capsule_types = ["capsula_voltimetro"] * MAX_CAPSULES
-    slots = [(1, 0), (5, 0), (9, ROWS - 1)]
+    slots = [(1, 0), (5, 0), (9, BANK_ROWS)]
     for t, (a, row) in zip(capsule_types, slots):
         pieces.append(Piece(id=f"p{n}", type=t, a=a, b=a + 1, c=a + 2, row=row))
         n += 1

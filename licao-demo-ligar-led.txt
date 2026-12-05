@@ -1,0 +1,67 @@
+LIÇÃO DEMO - LIGAR LED
+======================
+Copiada do Neon em 12/11/2026 (só leitura; nada foi alterado no banco).
+
+Identificação
+-------------
+ID da lição ......... lesson-356ce934
+Título .............. Lição Demo - Ligar Led
+Professor ........... Teacher 2 (teacher2@tedtronics.com)
+Tipo ................ Lição guiada
+Última edição ....... 12/11/2026 18:25 (UTC)
+Etiquetas ........... introducao
+Turma ............... 7º ano A
+Módulo .............. Teste — Bateria, resistor de 1 kΩ e LED
+
+Instrução para o aluno
+----------------------
+Monte uma bateria + resistor + led
+
+Peças na protoboard (11 colunas x 12 linhas)
+--------------------------------------------
+p1  bateria          colunas 3 e 2   linha 0
+p2  resistor 470 Ω   colunas 3 e 4   linha 1
+p3  LED              colunas 4 e 5   linha 2
+p4  jumper de 3      colunas 2 e 5   linha 4
+
+Bandeja (peças oferecidas ao aluno): bateria, LED, resistor 470 Ω, jumper de 3
+Exige o LED aceso para concluir: sim
+
+Passos
+------
+1. Coloque a bateria na bancada.                         (colocar peça p1)
+2. Coloque o resistor de 470 Ω na bancada.               (colocar peça p2)
+3. Coloque o LED na bancada.                              (colocar peça p3)
+4. Coloque o jumper de 3 colunas na bancada. Confira se
+   ele liga as colunas pedidas no circuito.               (colocar ligação p4)
+5. Agora conecte os componentes conforme o circuito
+   pedido. As ligações serão conferidas nesta etapa.      (conferir o circuito)
+
+Em todos os passos: não confere o valor das peças e não exige posição exata.
+
+Pergunta (antes de testar, é uma previsão)
+------------------------------------------
+"Antes de testar: com um resistor de 1 kΩ (1000 Ω), o LED vai acender?"
+  (certa) Sim, mas mais fraco do que com um resistor menor.
+          -> Boa previsão! Resistência maior deixa passar menos corrente, mas ainda o suficiente para acender.
+          Não, 1 kΩ é demais e bloqueia a corrente.
+          -> Um resistor não bloqueia: ele só limita. Teste e veja o LED aceso.
+
+Notas para o professor
+----------------------
+Objetivo: montar o circuito mais simples com resistor — bateria, resistor de 1 kΩ e LED — e ver que um resistor
+maior deixa o LED mais fraco.
+Como saber que deu certo: LED aceso na simulação; a pergunta final compara a corrente com a do resistor de 470 Ω
+(cerca de 3 mA contra 6 mA).
+Esta é a lição indicada para testar a câmera da bancada com a peça de 1 kΩ do kit: são três componentes e um jumper.
+A bateria fixa ocupa as colunas 1 e 2, com negativo na coluna 1 e positivo na coluna 2. A câmera não mede polaridade.
+Simulação: as correntes, o brilho, o som e o LED de status são calculados pelo software; nada é medido na bancada
+física nem lido pela câmera. A corrente vem de (5 V − 2 V do LED) ÷ 1000 Ω ≈ 3 mA. O valor do resistor é uma
+configuração do kit; a câmera não mede a resistência.
+
+Áudio do tutor: não gerado ("lameenc não está instalado").
+
+Observações (diferenças entre o texto e o circuito)
+---------------------------------------------------
+- A pergunta e as notas falam de resistor de 1 kΩ, mas o circuito, a bandeja e o passo 2 usam resistor de 470 Ω.
+- As notas dizem que a bateria fica nas colunas 1 e 2; no circuito ela está nas colunas 3 e 2.
